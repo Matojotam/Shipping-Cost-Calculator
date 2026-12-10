@@ -1,5 +1,6 @@
 package se.lexicon.calculator;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import se.lexicon.model.Destination;
@@ -18,6 +19,11 @@ public class ExpressInternationalShipping implements ShippingCostCalculator {
             @Value("${shipping.international.express.cost-per-kg}") double costPerKg) {
         this.baseCost = baseCost;
         this.costPerKg = costPerKg;
+    }
+
+    @PostConstruct
+    public void init() {
+        System.out.println("Express International Shipping bean initialized");
     }
 
     public boolean supports(ShippingRequest r) {
