@@ -1,4 +1,3 @@
-
 # Shipping Cost Calculator – Task Checklist
 
 ## Anas – Configure the Spring Container
@@ -24,12 +23,11 @@
 The existing single constructors and final dependency fields already provide constructor injection
 once PR #3 registers the beans. Spring supplies all calculator beans to the factory and the factory
 bean to the service; `@Autowired` is unnecessary for a single constructor. No additional manual
-dependency assignments needed removal in these classes. `ConstructorInjectionTest` checks the
-injected calculator identities, all four example prices, and unsupported shipping combinations.
-Removing manual application wiring from `Main` remains part of Jay's task 4.
+dependency assignments needed removal in these classes. `ConstructorInjectionTest` checks
+dependency injection and shipping calculations.
+Removing manual application wiring from `Main` was completed as part of Jay's task 4.
 
 ## Jay – Transfer Object Creation to the IoC Container
-
 - [x] Refactor the `main` method.
 - [x] Remove manual object creation for application components.
 - [x] Initialize the Spring Application Context.
@@ -49,13 +47,31 @@ Removing manual application wiring from `Main` remains part of Jay's task 4.
 ---
 
 ## Final Optional Tasks Checklist
+
 ### Padma
-- [ ] Two additional shipping strategies implemented.
+- [x] Two additional shipping strategies implemented.
+- [x] Bean creation logging implemented using `@PostConstruct`.
+
 ### Tukue
-- [ ] Bean creation logging implemented using `@PostConstruct`.
+- [x] Code review of additional shipping strategies.
+- [x] Code review of bean lifecycle logging.
+- [x] Code review of externalised pricing configuration.
+- [x] Code review of Spring profile configurations (default, dev and prod).
+
 ### Anas
 - [x] Shipping prices externalised using `application.properties` and `@Value`.
+
 ### Jay
-- [ ] Development and production Spring profiles implemented.
+- [x] Development and production Spring profiles implemented.
+- [x] Profile pricing configuration supports all four shipping strategies.
+- [x] Automated tests cover default, development and production environments.
+
 ### Carl
-- [ ] All optional features integrated and tested.
+- [x] Optional implementations reviewed and tested.
+- [x] Final integration of all optional features into main.
+
+## Final Verification
+- [x] All 18 automated tests passed locally.
+- [x] Zero failures, errors or skipped tests.
+- [x] Maven BUILD SUCCESS.
+- [x] All GitHub CI checks passed.
