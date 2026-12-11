@@ -30,7 +30,7 @@ The objective is to replace manual object creation and dependency management wit
 | Jay | Development and Production Profiles |
 | Carl | Final Integration and Testing |
 
-The revised responsibilities for bean creation logging and code reviews are subject to final team confirmation.
+The optional responsibilities were adjusted during the workshop, with Padma taking responsibility for bean creation logging and Tukue focusing on code reviews and verification.
 
 ## 3. Application Architecture
 
@@ -68,7 +68,7 @@ Spring manages application component creation and constructor-based dependency i
 
 - Verified and documented constructor-based dependency injection.
 - Preserved the existing constructor structure and final dependency fields.
-- Added seven test cases covering dependency injection and shipping calculations.
+- Added automated tests covering dependency injection and shipping calculations.
 
 **Status:** Completed and merged.
 
@@ -77,56 +77,71 @@ Spring manages application component creation and constructor-based dependency i
 - Refactored `Main.java` to use the Spring Application Context.
 - Removed manual creation of application components.
 - Retrieved and used the Spring-managed `ShippingService`.
+- Verified that the original shipping calculations remained unchanged.
 
 **Status:** Completed and merged.
 
 ### 4.5 Integration and Verification – Carl
 
-- Reviewed and integrated team pull requests.
+- Led the team and managed the integration process throughout the workshop.
+- Reviewed code submitted by team members before merging their pull requests.
 - Verified application functionality and dependency management.
-- Added integration tests for the shipping service.
+- Developed JUnit tests to verify the shipping service and application behaviour.
+- Ensured that the individual implementations worked together.
 
-**Status:** Mandatory integration completed.
+**Status:** Completed and merged.
 
 ## 5. Optional Implementation
 
 ### 5.1 Additional Shipping Strategies and Bean Creation Logging – Padma
 
-- Domestic Express Shipping.
-- International Standard Shipping.
-- Bean creation logging using `@PostConstruct`.
+- Implemented Domestic Express Shipping.
+- Implemented International Standard Shipping.
+- Implemented bean creation logging using `@PostConstruct`.
+- Extended the application to support four shipping strategies.
 
-**Status:** Awaiting implementation or integration confirmation.
+**Status:** Completed and merged.
 
 ### 5.2 Code Reviews and Verification – Tukue
 
-- Review team implementations and pull requests.
-- Verify code quality and application functionality.
+- Reviewed the implementation of Spring Core tasks.
+- Reviewed the additional shipping strategies.
+- Reviewed bean lifecycle logging.
+- Reviewed externalised pricing configuration.
+- Reviewed Spring profile configurations for default, development and production environments.
 
-**Status:** Ongoing.
+**Status:** Completed.
 
 ### 5.3 Externalised Shipping Prices – Anas
 
 - Moved shipping prices to `application.properties`.
 - Configured property loading and constructor injection using `@Value`.
-- Preserved the original default rates and added a property override test.
+- Preserved the original default rates.
+- Added an automated property override test.
 
-**Status:** Completed, merged and locally verified.
+**Status:** Completed and merged.
 
 ### 5.4 Development and Production Profiles – Jay
 
 - Created development and production properties files.
 - Configured environment-specific property loading using `@Profile`.
-- Added three automated tests covering default, development and production prices.
+- Preserved the original shipping prices in the default and production environments.
+- Updated both profile properties files to support all four shipping strategies.
+- Added and extended three automated tests covering default, development and production environments.
+- Verified that all automated tests and GitHub CI checks passed.
 
-**Status:** Implemented and locally verified. Awaiting integration.
+**Status:** Completed, tested and ready for final merge.
 
 ### 5.5 Final Integration and Testing – Carl
 
-- Integrate the optional implementations.
-- Verify application functionality and automated test results.
+- Continued reviewing team implementations throughout the optional development phase.
+- Reviewed code changes before integrating them into the main branch.
+- Wrote JUnit tests to support application verification.
+- Identified missing pricing configurations for the additional shipping strategies during profile integration.
+- Coordinated the necessary corrections and final verification.
+- Worked with Tukue during the final review process.
 
-**Status:** Pending final integration.
+**Status:** Completed and ready for final merge.
 
 ## 6. Testing and Results
 
@@ -138,27 +153,41 @@ Spring manages application component creation and constructor-based dependency i
 | International | Express | 15 kg | 92.5 | 92.5 | 105.0 | 92.5 |
 | Domestic | Standard | 5 kg | 11.0 | 11.0 | 18.0 | 11.0 |
 | International | Express | 20 kg | 115.0 | 115.0 | 130.0 | 115.0 |
+| Domestic | Express | 10 kg | N/A | 45.0 | 45.0 | 45.0 |
+| International | Standard | 10 kg | N/A | 15.0 | 15.0 | 15.0 |
 
 The original shipping prices remain unchanged in the default and production environments.
 
-The development environment uses the existing example prices from the property override test.
+The development environment uses the existing example prices from the property override test for the original two shipping strategies.
 
-All three environments executed successfully with exit code 0.
+The additional shipping strategies use the same configured prices across all three environments.
+
+All four shipping strategies were successfully verified through automated profile testing.
 
 ### 6.2 Automated Testing
 
-| Test Class | Test Cases | Result |
-|---|---:|---|
-| SpringBeanRegistrationTest | 1 | Passed |
-| ConstructorInjectionTest | 7 | Passed |
-| ShippingServiceTest | 4 | Passed |
-| ShippingPricingPropertiesTest | 1 | Passed |
-| ShippingProfilesTest | 3 | Passed |
-| **Total** | **16** | **Passed** |
+The automated tests cover:
+
+- Spring bean registration.
+- Constructor-based dependency injection.
+- Shipping service functionality.
+- Externalised pricing configuration.
+- All four shipping strategies.
+- Default, development and production profile configurations.
+
+| Test Result | Total |
+|---|---:|
+| Tests run | 18 |
+| Passed | 18 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
 
 **Maven: BUILD SUCCESS**
 
-Results reflect local testing before final integration of all optional requirements.
+**GitHub CI: All checks passed.**
+
+The results were verified after integrating the additional shipping strategies into the Spring profiles feature branch.
 
 ## 7. Team Collaboration
 
@@ -166,12 +195,18 @@ The team collaborated using individual feature branches, regular commits, pull r
 
 Responsibilities were distributed among team members, with dependent tasks coordinated throughout the workshop.
 
+Team members reviewed each other's implementations, identified integration issues and worked together to resolve them.
+
+The final implementation was verified through local automated testing and GitHub Actions CI.
+
 ## 8. Conclusion
 
-The mandatory Spring Core requirements have been implemented successfully, including Inversion of Control, bean registration, component scanning and constructor-based dependency injection.
+The team successfully implemented all mandatory and optional Spring Core workshop requirements.
 
-The application preserves its original shipping calculation logic while supporting externalised pricing and environment-specific configuration.
+The application demonstrates Inversion of Control, bean registration, component scanning, constructor-based dependency injection, bean lifecycle logging, externalised pricing and environment-specific configuration.
 
-All 16 automated tests passed locally.
+The original shipping calculation logic has been preserved while extending the application to support four shipping strategies across default, development and production environments.
 
-The report will be finalised after the remaining optional requirements have been integrated and verified.
+All 18 automated tests passed with zero failures, errors or skipped tests. All GitHub CI checks passed successfully.
+
+The application and documentation are complete and ready for final merge and submission.
